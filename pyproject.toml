@@ -1,0 +1,20 @@
+[project]
+name = "engram"
+description = "Engram is a local-first AI memory core for agents and MCP clients. It provides structured, traceable, deletable, searchable long-term memory with SQLite storage, FTS retrieval, hot-memory injection, failure episodes, audit hooks, and pluggable vector/graph backends."
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "mcp>=1.0",
+]
+
+[project.scripts]
+engram-mcp = "app.memory.mcp_server:main"
+memory-core-mcp = "app.memory.mcp_server:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-asyncio>=0.21", "anyio"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
